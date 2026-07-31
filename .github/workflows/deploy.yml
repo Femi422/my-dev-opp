@@ -1,16 +1,22 @@
-name: Deploy Pipeline
+name: Build and Deploy
 
 on:
   push:
     branches:
       - main
+      - develop
+      - "feature/**"
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      - name: Print message
-        run: echo "Deploying app 🚀"
+      - name: Build application
+        run: echo "Building application..."
+
+      - name: Run tests
+        run: echo "Running tests..."
